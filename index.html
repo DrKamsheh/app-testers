@@ -35,16 +35,6 @@
   }
   input:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
   .row { margin-bottom: 22px; }
-  fieldset { border: 0; padding: 0; margin: 0 0 22px; }
-  legend { font-weight: 600; margin-bottom: 8px; padding: 0; }
-  .apps { display: grid; gap: 8px; }
-  .app {
-    display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px;
-    border: 1px solid var(--line); border-radius: 10px; cursor: pointer;
-  }
-  .app input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--accent); flex: none; }
-  .app b { display: block; }
-  .app span { color: var(--muted); font-size: .9rem; }
   button {
     width: 100%; padding: 14px; font: inherit; font-weight: 600; cursor: pointer;
     background: var(--accent); color: var(--accent-text); border: 0; border-radius: 10px;
@@ -60,7 +50,7 @@
 <body>
 <main>
   <h1>Test our Android apps early</h1>
-  <p class="lead">Leave the email you use on Google Play and we'll add you as a tester.
+  <p class="lead">Leave the email you use on Google Play and we'll add you as a tester of all our apps.
     You'll get new versions before anyone else, straight from the Play Store.</p>
 
   <form id="signup" novalidate>
@@ -76,10 +66,6 @@
       <input id="name" name="name" type="text" autocomplete="name" maxlength="80">
     </div>
 
-    <fieldset>
-      <legend>Which apps interest you? <span class="hint">(optional)</span></legend>
-      <div class="apps" id="apps"></div>
-    </fieldset>
 
     <button id="send" type="submit">Sign me up</button>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
@@ -88,7 +74,7 @@
   <div class="done" id="done" hidden tabindex="-1">
     <h2>You're on the list</h2>
     <p>We'll add your email to the testers list, usually within a few days, then send
-      you the link to join. Open it on your phone, tap <b>Become a tester</b>, and install
+      you the links to join. Open each on your phone, tap <b>Become a tester</b>, and install
       from the Play Store.</p>
   </div>
 
@@ -99,32 +85,8 @@
 <script>
   // Answers go to a Google Form owned by Dev Saudia.
   const FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfjZsZxAk5oDGmX1tqEyuMuo7jAlp5DU3dZqQR1sHslGpX1YQ/formResponse";
-  const ENTRY = { email: "entry.163385013", name: "entry.538592965", apps: "entry.1516707697" };
+  const ENTRY = { email: "entry.163385013", name: "entry.538592965" };
 
-  const APPS = [
-    ["Sound Panel", "See and fix your phone's sound: live levels, mic and speaker tests, mute warnings."],
-    ["Nutq", "Arabic voice keyboard: speak and it types."],
-    ["Smart Wake", "Alarm for Wear OS watches."],
-    ["Steady Watch", "ADHD companion for Wear OS: meds, reminders, heart rate, sleep."],
-    ["Mad Mandoob", "Educational game for children, in Arabic."],
-    ["PDF to PNG", "Turn PDF pages into images."],
-    ["Repo Uploader for GitHub", "Upload files from your phone to a GitHub repository."],
-    ["Auto Blocker", "One switch to stop Android Auto starting in the car."],
-  ];
-
-  const list = document.getElementById("apps");
-  for (const [name, desc] of APPS) {
-    const label = document.createElement("label");
-    label.className = "app";
-    const box = document.createElement("input");
-    box.type = "checkbox"; box.value = name;
-    const text = document.createElement("div");
-    const b = document.createElement("b"); b.textContent = name;
-    const s = document.createElement("span"); s.textContent = desc;
-    text.append(b, s);
-    label.append(box, text);
-    list.append(label);
-  }
 
   const form = document.getElementById("signup");
   const msg = document.getElementById("msg");
@@ -141,11 +103,9 @@
       form.email.focus();
       return;
     }
-    const apps = [...list.querySelectorAll("input:checked")].map(i => i.value).join(", ");
     const body = new URLSearchParams();
     body.set(ENTRY.email, email);
     body.set(ENTRY.name, form.name.value.trim());
-    body.set(ENTRY.apps, apps || "Any");
     send.disabled = true;
     msg.textContent = "Sending…";
     try {
